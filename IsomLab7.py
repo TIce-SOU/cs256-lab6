@@ -15,7 +15,7 @@ def read_gen_ed_mapping(filename):
     gen_ed_mapping = {}
     with open(filename, 'r') as file: #want to read file and store the information in a dictionary with the key being the categories and the values being course code.
         lines = file.readlines()
-        for line in lines[1:]: #skip the first line since it is the header and not needed for the dictionary.
+        for line in lines[1:]: #skip the first line since it is the header and not needed for the dictionary, then goign through necessary columns
             print(line)
             line_list = line.split("\t")
             part1_cc = line_list[0]
@@ -30,6 +30,35 @@ def read_gen_ed_mapping(filename):
             gen_ed_mapping[category].append(course_code)
     return gen_ed_mapping
 
+def read_student_transcript(filename):
+    ''' read_student_transcript takes in an imputed transcript file and reads the data. It takes this data and returns a list of courses a student has taken in order to be inputted in the code from lab 6.
+    
+    Parameter: 
+    filename(string): The name of the student's transcript file (different from previous function)
+	
+    Return: 
+    A list of strings containing the course code, credits, and grade to be used in the code from lab 6
+	'''
+
+    student_transcript = []
+    line_num = 0
+    with open(filename, 'r') as file:
+        for line in file:
+            line_num += 1
+            if line_num == 1:
+                continue  # Skip the header line
+            line_list = line.split("\t")
+            registrations_used = line_list[2]
+            credits = line_list[4]
+            status = line_list[6]
+
+            if registrations_used != "":
+                student_transcript.append(registrations_used + " - " + credits + " - " + status)
+
+    return student_transcript
+
+
+
 
 
 def main():
@@ -37,21 +66,26 @@ def main():
     student_id = input("Please enter the student ID: ")
 
     #unit test for read_gen_ed_mapping function, inputting example from director and then should return a dictionary with the keys being the categories and the values being a list of course codes. 
-    test_gen_ed_mapping = read_gen_ed_mapping("Isom_Lab7_Test_Catalog - Sheet1.tsv")
-    expected = {
-        "Communication & Expression (CE)": [
-            "ARTH-204",
-            "COMM-353"
-        ],
-        "Creativity & Innovation (CI)": [
-            "ART-133",
-            "CS-210"
-        ]
-    }
+    #test_gen_ed_mapping = read_gen_ed_mapping("Isom_Lab7_Test_Catalog - Sheet1.tsv")
+    #expected = {
+        #"Communication & Expression (CE)": [
+          #  "ARTH-204",
+           # "COMM-353"
+        #],
+       # "Creativity & Innovation (CI)": [
+           # "ART-133",
+           # "CS-210"
+       # ]
+   # }
+   # print("expected result:\n", expected)
+   #print("actual result:\n", test_gen_ed_mapping)
+
+   #unit test for read_student_transcript function, inputting example from director and then should return a list of strings containing the course code, credits, and grade to be used in the code from lab 6
+    test_read_student_transcript = read_student_transcript("Isom_Lab7_Test_Catalog - Sheet2.tsv")
+    expected = ["WR 121Z-Composition 1 - 3 - Completed", "ES 103-intro to Env Sci: social Science - 4 - completed", "MTH 112 - Precalculus II: Elementary Fun - 4 - In progress"]
     print("expected result:\n", expected)
-    print("actual result:\n", test_gen_ed_mapping)
+    print("actual result:\n", test_read_student_transcript)
+
 
 main()
-
-
 
